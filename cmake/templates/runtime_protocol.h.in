@@ -1,0 +1,12 @@
+#ifndef CAPTURE_COMMON_RUNTIME_PROTOCOL_H
+#define CAPTURE_COMMON_RUNTIME_PROTOCOL_H
+
+// Generated from config/protocol/simulation.json: do not edit generated copies.
+namespace capture {
+inline constexpr const char* SIMULATION_FORMAT = "@SIMULATION_FORMAT@";
+inline constexpr const char* FRAME_RECORD_FILE = "@FRAME_RECORD_FILE@";
+inline constexpr const char* MANIFEST_FILE = "@MANIFEST_FILE@";
+inline constexpr const char* SIMULATION_COMPLETE_FILE = "@SIMULATION_COMPLETE_FILE@";
+} // namespace capture
+
+#endif

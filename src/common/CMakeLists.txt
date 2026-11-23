@@ -1,1 +1,7 @@
-# 公共基础设施；实际源文件和依赖确认后添加构建目标。
+if(BUILD_CAPTURE_RUNTIME)
+    add_library(capture_common named_executor.cpp runtime_log.cpp)
+    target_include_directories(capture_common PUBLIC "${PROJECT_SOURCE_DIR}/include" "${CMAKE_BINARY_DIR}/generated")
+    target_compile_features(capture_common PUBLIC cxx_std_17)
+    target_compile_options(capture_common PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    target_link_libraries(capture_common PUBLIC Threads::Threads)
+endif()

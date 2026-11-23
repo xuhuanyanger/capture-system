@@ -1,1 +1,9 @@
-# 硬件编码与码流管理；实际源文件和依赖确认后添加构建目标。
+if(BUILD_MPP_ENCODER)
+    add_library(capture_mpp_encoder mpp_capabilities.cpp mpp_encoder.cpp)
+    target_link_libraries(capture_mpp_encoder PUBLIC capture_common PRIVATE Rockchip::Mpp)
+    target_compile_options(capture_mpp_encoder PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    add_executable(capture-mpp-check "${PROJECT_SOURCE_DIR}/tools/selfcheck/mpp_hardware_check.cpp")
+    target_link_libraries(capture-mpp-check PRIVATE capture_mpp_encoder)
+    target_compile_options(capture-mpp-check PRIVATE -Wall -Wextra -Wpedantic -Werror)
+    install(TARGETS capture-mpp-check RUNTIME DESTINATION bin)
+endif()

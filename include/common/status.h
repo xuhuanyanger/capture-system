@@ -1,7 +1,8 @@
 #ifndef CAPTURE_COMMON_STATUS_H
 #define CAPTURE_COMMON_STATUS_H
 
-enum capture_status {
+enum capture_status
+{
     CAPTURE_OK = 0,
     CAPTURE_INVALID_ARGUMENT = 1,
     CAPTURE_INVALID_STATE = 2,

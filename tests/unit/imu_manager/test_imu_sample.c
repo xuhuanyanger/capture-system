@@ -5,7 +5,8 @@
 
 static int check(int condition, const char *description)
 {
-    if (!condition) {
+    if (!condition)
+    {
         fprintf(stderr, "FAIL: %s\n", description);
         return 1;
     }
@@ -23,15 +24,18 @@ int main(void)
     };
     int failures = 0;
 
-    failures += check(imu_sample_is_valid(&sample), "finite sample is accepted");
+    failures +=
+        check(imu_sample_is_valid(&sample), "finite sample is accepted");
     failures += check(!imu_sample_is_valid(0), "null sample is rejected");
 
     sample.acceleration_m_s2[1] = NAN;
-    failures += check(!imu_sample_is_valid(&sample), "NaN acceleration is rejected");
+    failures +=
+        check(!imu_sample_is_valid(&sample), "NaN acceleration is rejected");
 
     sample.acceleration_m_s2[1] = 0.0;
     sample.angular_velocity_rad_s[2] = INFINITY;
-    failures += check(!imu_sample_is_valid(&sample), "infinite angular velocity is rejected");
+    failures += check(!imu_sample_is_valid(&sample),
+                      "infinite angular velocity is rejected");
 
     return failures == 0 ? 0 : 1;
 }

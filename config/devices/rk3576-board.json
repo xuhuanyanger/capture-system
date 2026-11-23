@@ -1,0 +1,23 @@
+{
+  "board": "RK3576",
+  "userspace_architecture": "aarch64",
+  "kernel_series": "6.1",
+  "camera_connection": "MIPI",
+  "camera_count_target": 5,
+  "sensor_models": [
+    "SC234HGS",
+    "SC234HGS",
+    "SC234HGS",
+    "SC234HGS",
+    "SC234HGS"
+  ],
+  "media_topology": null,
+  "video_device_mapping": null,
+  "trigger_interface": null,
+  "imu_bus": "SPI",
+  "is_hardware_verified": false,
+  "is_audio_required": true,
+  "synchronization_target": "microsecond_camera_exposure",
+  "max_camera_error_us": null,
+  "sdk_environment_variable": "CAPTURE_SDK_ROOT"
+}

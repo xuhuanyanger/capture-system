@@ -7,6 +7,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m pip install clang-format==19.1.7
+      - run: python3 tools/selfcheck/check_cpp_format.py
+      - run: sudo apt-get update
+      - run: sudo apt-get install -y libssl-dev
       - run: cmake --preset host-test
       - run: cmake --build --preset host-test --parallel 2
       - run: ctest --preset host-test

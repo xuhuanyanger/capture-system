@@ -1,4 +1,3 @@
 # camera_manager
 
-实现放在本目录，对外头文件放在 `include/camera_manager/`，单元测试放在 `tests/unit/camera_manager/`。
-当前仅为工程骨架。内部子目录按实际代码需要增加。
+提供模拟 FrameSource、真实 V4l2Camera（NV12/NV12M MMAP）及带边界检查的 NV12 plane 拷贝。真实路径与模拟元数据接口分开，不伪造硬件能力。接口位于 include/camera_manager/；运行与限制见 [板端说明](../../docs/development/board-capture.md)。

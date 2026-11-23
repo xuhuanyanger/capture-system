@@ -5,7 +5,8 @@
 #include <stdint.h>
 #include "common/timestamp.h"
 
-struct imu_sample {
+struct imu_sample
+{
     /* Legacy host timestamp; use time.flags to interpret new metadata. */
     uint64_t timestamp_ns;
     double acceleration_m_s2[3];

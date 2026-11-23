@@ -1,1 +1,5 @@
-# 五路 V4L2 图像采集；实际源文件和依赖确认后添加构建目标。
+if(BUILD_CAPTURE_RUNTIME)
+    add_library(camera_source simulated_frame_source.cpp v4l2_camera.cpp nv12_layout.cpp)
+    target_link_libraries(camera_source PUBLIC capture_common)
+    target_compile_options(camera_source PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()

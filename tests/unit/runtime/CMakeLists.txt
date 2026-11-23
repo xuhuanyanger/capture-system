@@ -1,0 +1,5 @@
+add_executable(runtime_primitives_test test_runtime_primitives.cpp)
+target_link_libraries(runtime_primitives_test PRIVATE capture_common)
+target_compile_options(runtime_primitives_test PRIVATE -Wall -Wextra -Wpedantic -Werror)
+add_test(NAME runtime_primitives COMMAND runtime_primitives_test)
+set_tests_properties(runtime_primitives PROPERTIES TIMEOUT 10)

@@ -25,3 +25,8 @@ config/examples/chrony 中的两个配置分别适用于 AP 和 STA，样例假�
 ## 配置自检
 
 `python3 tools/selfcheck/validate_config.py CONFIG.json` 严格检查配置字段、类型、必填项、设备映射唯一性及正值约束。设计示例可显式加 `--allow-incomplete`；生产参数禁止使用该开关。校验器仅实现仓库 schema 所使用的 JSON Schema 子集，不是通用 JSON Schema 引擎，也不替代运行时硬件探测。
+
+
+## 模拟任务与板端检查
+
+`python3 tools/selfcheck/inspect_simulation_task.py TASK_DIRECTORY` 核对模拟任务清单、文件哈希和完成标记；异常返回非零，不修改任务。`python3 tools/selfcheck/probe_rk3576.py` 收集主机架构、内核、media 拓扑、V4L2 和 ALSA 设备；须在目标板执行，缺工具或查询失败会报告原因。详细边界见 [运行说明](../docs/development/runtime.md)。

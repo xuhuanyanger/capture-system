@@ -1,4 +1,5 @@
 # storage_manager
 
-实现放在本目录，对外头文件放在 `include/storage_manager/`，单元测试放在 `tests/unit/storage_manager/`。
-当前仅为工程骨架。内部子目录按实际代码需要增加。
+模拟任务元数据、SHA-256 与持久化提交；真实录像封装与恢复待实现。
+
+接口位于 include/storage_manager/，使用与边界见 [运行说明](../../docs/development/runtime.md)。

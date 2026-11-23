@@ -1,0 +1,6 @@
+{
+  "format": "capture-simulation/v1",
+  "frame_record_file": "frames.jsonl",
+  "manifest_file": "manifest.json",
+  "simulation_complete_file": ".simulation-complete"
+}

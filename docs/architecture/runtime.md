@@ -4,7 +4,7 @@
 
 ## 进程与依赖
 
-第一阶段采用一个 capture-service 采集进程；MediaMTX 与上传 worker 独立运行。manager 是进程内模块，不是独立服务。当前尚无 capture-service 可执行程序。
+第一阶段采用一个 capture-service 采集进程；MediaMTX 与上传 worker 独立运行。manager 是进程内模块，不是独立服务。当前 capture-service 已实现模拟元数据任务链路；另有 capture-video 真实视频联调链路，尚未完成板端验收及音频/IMU 集成。
 
 控制流：API / 蓝牙适配器 → capture_manager → 业务模块。health_monitor 只上报事件，由总控决定恢复。common 不依赖业务模块。硬件驱动、设备树和 SDK 补丁在 SDK 仓库维护，发布时记录其版本。
 
@@ -27,3 +27,8 @@ DMA-BUF 是待验证的优化路径，不假定 V4L2、MPP 的格式、stride、
 五路 1920×1200、30 fps、紧密排列 NV12 原始数据约 518.4 MB/s；每路六帧约 103.68 MB。实际按驱动 sizeimage、stride、编码缓冲与 ISP 开销核算。存储预算为各路码率之和 / 8，加音频、IMU、索引和安全余量；容量按最长任务时长计算。
 
 上线前测量五路采集/编码吞吐、CPU、RSS、温度、队列峰值、磁盘持续写速和 fsync 延迟。板端配置在能力探测通过后才能进入 READY，不能仅凭目标分辨率承诺运行能力。
+
+
+## 当前实现映射
+
+common 提供 BoundedQueue、NamedExecutor、结构化日志和命名常量；camera_manager 提供 FrameSource 与 SimulatedFrameSource；capture_manager 实现命令行入口和单任务状态机；storage_manager 持久化模拟帧记录及清单。capture-video 另提供有界 MMAP 像素采集和 MPP 同步编码的复制路径；尚未接入生产状态机、编码分流、MP4 与完整任务提交。运行方式和已知边界见 [运行说明](../development/runtime.md)。

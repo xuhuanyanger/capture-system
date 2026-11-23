@@ -1,4 +1,5 @@
 # common
 
-实现放在本目录，对外头文件放在 `include/common/`，单元测试放在 `tests/unit/common/`。
-当前仅为工程骨架。内部子目录按实际代码需要增加。
+有界队列、命名执行器、结构化日志及公共类型。
+
+接口位于 include/common/，使用与边界见 [运行说明](../../docs/development/runtime.md)。

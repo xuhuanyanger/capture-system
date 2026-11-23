@@ -1,1 +1,5 @@
-# 数据封装与落盘；实际源文件和依赖确认后添加构建目标。
+if(BUILD_CAPTURE_RUNTIME)
+    add_library(task_storage task_storage.cpp)
+    target_link_libraries(task_storage PUBLIC capture_common camera_source PRIVATE OpenSSL::Crypto)
+    target_compile_options(task_storage PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
