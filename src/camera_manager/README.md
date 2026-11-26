@@ -1,3 +1,8 @@
 # camera_manager
 
-提供模拟 FrameSource、真实 V4l2Camera（NV12/NV12M MMAP）及带边界检查的 NV12 plane 拷贝。真实路径与模拟元数据接口分开，不伪造硬件能力。接口位于 include/camera_manager/；运行与限制见 [板端说明](../../docs/development/board-capture.md)。
+本级文件与子目录用途：
+
+- `CMakeLists.txt`：当前模块的构建目标与依赖规则。
+- `nv12_layout.cpp`：NV12 图像布局处理。
+- `simulated_frame_source.cpp`：模拟帧源实现。
+- `v4l2_camera.cpp`：V4L2 摄像头采集实现。

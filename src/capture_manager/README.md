@@ -1,3 +1,9 @@
 # capture_manager
 
-capture-service 实现模拟任务状态机与故障测试；capture-video 实现真实多路 V4L2 → MPP H.264 的视频联调编排。后者尚未接入必需音频、IMU、同步验收与完整生产提交，不是最终交付服务。使用见 [板端说明](../../docs/development/board-capture.md)。
+本级文件与子目录用途：
+
+- `CMakeLists.txt`：当前模块的构建目标与依赖规则。
+- `board_capture.cpp`：板端采集入口。
+- `capture_manager.cpp`：采集流程与状态管理。
+- `capture_service.cpp`：采集服务入口。
+- `command_line.cpp`：命令行解析。

@@ -1,5 +1,9 @@
-# 开发协作
+# development
 
-功能分支开发，通过审核后合并。变更说明需包含接口、配置及硬件兼容性影响。SDK 源码与补丁单独维护，不复制进本目录。
+本级文件与子目录用途：
 
-代码规范及检查命令见 [编程规范落实说明](coding-standard.md)。
+- `.gitkeep`：空目录版本控制占位。
+- `board-capture.md`：真实视频采集联调说明。
+- `coding-standard.md`：编程规范项目落实说明。
+- `layout.md`：目录布局说明。
+- `runtime.md`：运行框架说明。

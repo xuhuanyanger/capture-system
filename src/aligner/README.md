@@ -1,4 +1,5 @@
 # aligner
 
-实现放在本目录，对外头文件放在 `include/aligner/`，单元测试放在 `tests/unit/aligner/`。
-当前仅为工程骨架。内部子目录按实际代码需要增加。
+本级文件与子目录用途：
+
+- `CMakeLists.txt`：当前模块的构建目标与依赖规则。
