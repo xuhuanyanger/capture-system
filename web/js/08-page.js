@@ -1,0 +1,8 @@
+document.title='omniEgo-V1 · 设备中心';
+const header=document.createElement('header');header.id='deviceHeader';header.innerHTML='<div><div class="eyebrow">OMNIEGO HOME</div><div class="deviceTitle">omniEgo-V1</div><div class="subtitle">实时查看 · 本地录像 · 网络设置</div></div><div class="deviceBadge">设备已连接</div>';document.body.prepend(header);
+const nav=document.createElement('nav');nav.id='sectionNav';nav.innerHTML='<a href="#livePanel">实时画面</a><a href="#libraryCard">录像相册</a><a href="#wifiCard">网络设置</a>';header.after(nav);
+const wifiHeading=Array.from(document.body.children).find(el=>el.tagName==='H2');const wifiCard=document.createElement('section');wifiCard.id='wifiCard';if(wifiHeading){wifiHeading.before(wifiCard);let item=wifiHeading;while(item&&item.id!=='livePanel'){const next=item.nextElementSibling;wifiCard.append(item);item=next;}wifiHeading.textContent='网络设置';}
+const libraryHeading=Array.from(document.body.children).find(el=>el.tagName==='H2');const libraryCard=document.createElement('section');libraryCard.id='libraryCard';if(libraryHeading){libraryHeading.before(libraryCard);let item=libraryHeading;while(item&&item.tagName!=='SCRIPT'&&item.tagName!=='STYLE'){const next=item.nextElementSibling;libraryCard.append(item);item=next;}libraryHeading.textContent='录像相册';}
+const live=document.getElementById('livePanel');nav.after(live);live.after(libraryCard);libraryCard.after(wifiCard);live.querySelector('h2').textContent='实时画面';
+document.querySelectorAll('button').forEach(button=>{if(button.textContent==='横屏全屏 / 退出'){button.textContent='全屏查看 / 退出';}});
+const footer=document.createElement('p');footer.id='footerNote';footer.textContent='OmniEgo · 画面与录像保存在你的设备上';document.body.append(footer);

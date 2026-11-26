@@ -1,0 +1,3 @@
+const status=document.getElementById('status');
+async function scan(){status.textContent='正在扫描…';try{const r=await fetch('/api/scan');const d=await r.json();if(!r.ok)throw Error(d.error);net.replaceChildren();for(const n of d){const o=document.createElement('option');o.value=n.ssid;o.textContent=n.ssid+' · '+n.signal+'% · '+n.security;net.append(o)}status.textContent='请选择 Wi-Fi';}catch(e){status.textContent=e.message}}
+async function connect(){status.textContent='正在连接，请稍候…';try{const r=await fetch('/api/connect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ssid:net.value,password:password.value})});const d=await r.json();status.textContent=d.message||d.error;}catch(e){status.textContent=e.message}}

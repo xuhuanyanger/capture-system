@@ -1,0 +1,1 @@
+document.getElementById('selectAllVideos').onclick=()=>{const boxes=Array.from(document.querySelectorAll('#albumList input[type="checkbox"]'));if(!boxes.length){return;}const allSelected=boxes.every(box=>box.checked);boxes.forEach(box=>{box.checked=!allSelected;box.dispatchEvent(new Event('change'));});};

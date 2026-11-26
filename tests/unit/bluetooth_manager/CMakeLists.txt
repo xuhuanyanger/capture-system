@@ -1,0 +1,4 @@
+add_executable(wifi_provisioning_protocol_test test_wifi_provisioning_protocol.cpp)
+target_link_libraries(wifi_provisioning_protocol_test PRIVATE wifi_provisioning_protocol)
+target_compile_options(wifi_provisioning_protocol_test PRIVATE -Wall -Wextra -Wpedantic -Werror)
+add_test(NAME wifi_provisioning_protocol COMMAND wifi_provisioning_protocol_test)

@@ -1,0 +1,2 @@
+window.addEventListener('hashchange',async()=>{if(location.hash==='#live'){videoPlayer.pause();return;}if(isRecording){location.hash='live';document.getElementById('cameraState').textContent='请先停止录制再切换页面';return;}document.getElementById('camera').removeAttribute('src');try{await fetch('/api/camera/refresh',{method:'POST'});}catch(error){console.info(error.message);}});
+if(location.hash!=='#live'){document.getElementById('camera').removeAttribute('src');fetch('/api/camera/refresh',{method:'POST'}).catch(error=>{console.info(error.message);});}

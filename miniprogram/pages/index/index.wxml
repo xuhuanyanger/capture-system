@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="hero">
+    <view class="title">泰山派 Wi-Fi 配网</view>
+    <view class="hint">通过蓝牙发送 Wi-Fi 信息</view>
+  </view>
+
+  <view class="card">
+    <view class="label">设备</view>
+    <view class="device">{{deviceName}}</view>
+    <button type="primary" bindtap="scan" loading="{{scanning}}" disabled="{{connected}}">扫描并连接</button>
+    <view class="state">{{connectionText}}</view>
+  </view>
+
+  <view class="card" wx:if="{{connected}}">
+    <view class="label">Wi-Fi 名称</view>
+    <input placeholder="输入 SSID" value="{{ssid}}" bindinput="onSSID" maxlength="32" />
+    <button class="scan-button" bindtap="scanWiFi" loading="{{scanningWiFi}}" disabled="{{provisioning}}">扫描附近 Wi-Fi</button>
+    <view class="network-list" wx:if="{{networks.length}}">
+      <view class="network" wx:for="{{networks}}" wx:key="ssid" bindtap="selectNetwork" data-ssid="{{item.ssid}}">
+        <view class="network-name">{{item.ssid}}</view>
+        <view class="network-meta">{{item.signal}}% · {{item.security}}</view>
+      </view>
+    </view>
+    <view class="label">Wi-Fi 密码</view>
+    <input placeholder="开放网络可留空" password value="{{password}}" bindinput="onPassword" maxlength="63" />
+    <button type="primary" bindtap="provision" loading="{{provisioning}}">连接 Wi-Fi</button>
+  </view>
+
+  <view class="card status-card">
+    <view class="label">状态</view>
+    <view class="status">{{status}}</view>
+  </view>
+</view>

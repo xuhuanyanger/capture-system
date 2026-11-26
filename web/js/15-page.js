@@ -1,0 +1,2 @@
+const fixedPlayer=document.getElementById('videoPanel');const albumCard=document.getElementById('libraryCard');const albumTitle=albumCard.querySelector('h2');albumTitle.after(fixedPlayer);
+function sizePortalHeader(){document.documentElement.style.setProperty('--portal-header-height',document.getElementById('topShell').getBoundingClientRect().height+'px');}new ResizeObserver(sizePortalHeader).observe(document.getElementById('topShell'));sizePortalHeader();

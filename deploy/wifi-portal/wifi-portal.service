@@ -1,0 +1,13 @@
+[Unit]
+Description=Board Wi-Fi and camera web portal
+Wants=apsta-hotspot.service
+After=apsta-hotspot.service
+
+[Service]
+Environment=PORTAL_WEB_ROOT=/usr/local/lib/wifi-portal/web
+ExecStart=/usr/bin/python3 /usr/local/lib/wifi-portal/wifi_portal.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,1 @@
+const brand=document.querySelector('.eyebrow');brand.replaceChildren();const logo=document.createElement('img');logo.src='/magine-logo.png';logo.alt='magine';logo.className='magineBrand';brand.append(logo);

@@ -1,0 +1,4 @@
+const controls=document.createElement('div');controls.id='videoControls';controls.innerHTML='<button id="playToggle" type="button">播放 / 暂停</button><span>拖动下方进度条跳转</span>';videoPlayer.after(controls);
+document.getElementById('playToggle').onclick=()=>{if(videoPlayer.paused){document.getElementById('videoMessage').textContent='';videoPlayer.play().catch(e=>{if(e.name!=='AbortError'){document.getElementById('videoMessage').textContent=e.message;}});}else{videoPlayer.pause();}};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){document.getElementById('videoPanel').classList.remove('expanded');document.body.style.overflow='';}});
+new MutationObserver(()=>{document.getElementById('recordButton').classList.toggle('recording',isRecording);}).observe(document.getElementById('recordButton'),{childList:true});

@@ -1,0 +1,2 @@
+document.querySelector('.eyebrow').textContent='OMNIEGO / CONTROL CENTER';
+document.querySelectorAll('.hardwareCard').forEach((card,index)=>{const ring=document.createElement('div');ring.className='metricRing';ring.setAttribute('aria-hidden','true');card.append(ring);const bar=document.getElementById('hardwareBar'+index);const syncRing=()=>{ring.style.setProperty('--progress',bar.style.width||'0%');};new MutationObserver(syncRing).observe(bar,{attributes:true,attributeFilter:['style']});syncRing();});

@@ -1,0 +1,1 @@
+const refreshAlbumButton=document.querySelector('#albumBottom button');if(refreshAlbumButton){refreshAlbumButton.textContent='刷新列表';document.getElementById('albumActions').prepend(refreshAlbumButton);}document.getElementById('albumBottom').hidden=true;
